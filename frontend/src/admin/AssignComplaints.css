@@ -1,0 +1,378 @@
+
+/* =====================================
+   RESOLVEIT - ASSIGN COMPLAINTS
+===================================== */
+
+.assign-page {
+  min-height: 100vh;
+  padding: 42px 7%;
+  background: #576691aa;
+  font-family: "DM Sans", "Outfit", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.assign-page::before,
+.assign-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: assignFloat 12s ease-in-out infinite alternate;
+}
+
+.assign-page::before {
+  width: 350px;
+  height: 350px;
+  background: rgba(255, 255, 255, 0.13);
+  top: 10%;
+  left: -130px;
+}
+
+.assign-page::after {
+  width: 420px;
+  height: 420px;
+  background: rgba(123, 145, 220, 0.2);
+  right: -150px;
+  bottom: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes assignFloat {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(-35px) translateX(25px);
+  }
+}
+
+/* HEADER */
+
+.assign-header {
+  max-width: 1450px;
+  margin: 0 auto 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.assign-header h1 {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 850;
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+}
+
+.assign-header p {
+  color: #edf0ff;
+  font-size: 14px;
+  margin: 0;
+}
+
+.assign-back {
+  text-decoration: none;
+  color: #5c55bd;
+  background: #ffffff;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  box-shadow: 0 7px 20px rgba(29, 43, 82, 0.12);
+  transition: 0.25s ease;
+}
+
+.assign-back:hover {
+  transform: translateY(-3px);
+  background: #f0efff;
+}
+
+/* STATISTICS */
+
+.assign-stats {
+  max-width: 1450px;
+  margin: 0 auto 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.assign-stat-card {
+  padding: 25px;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 19px;
+  box-shadow: 0 10px 30px rgba(29, 43, 82, 0.1);
+  transition: 0.3s ease;
+}
+
+.assign-stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 17px 35px rgba(29, 43, 82, 0.16);
+}
+
+.assign-stat-card h3 {
+  color: #655bc7;
+  font-size: 34px;
+  font-weight: 850;
+  margin: 0 0 7px;
+}
+
+.assign-stat-card p {
+  color: #7e879f;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 0;
+}
+
+/* TABLE CONTAINER */
+
+.assign-table-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 29px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 21px;
+  box-shadow: 0 12px 35px rgba(29, 43, 82, 0.12);
+  position: relative;
+  z-index: 1;
+}
+
+.assign-table-container h2 {
+  color: #29365f;
+  font-size: 23px;
+  font-weight: 800;
+  margin: 0 0 24px;
+}
+
+/* TABLE SCROLL */
+
+.assign-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+/* TABLE */
+
+.assign-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.assign-table thead {
+  background: #f4f3ff;
+}
+
+.assign-table th {
+  padding: 16px 14px;
+  color: #777e9a;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.8px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #e8e8f2;
+}
+
+.assign-table th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.assign-table th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.assign-table td {
+  padding: 17px 14px;
+  color: #4c5673;
+  font-size: 12px;
+  border-bottom: 1px solid #eff0f6;
+  vertical-align: middle;
+}
+
+.assign-table tbody tr {
+  transition: 0.2s ease;
+}
+
+.assign-table tbody tr:hover {
+  background: #fafaff;
+}
+
+.assign-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* PRIORITY BADGES */
+
+.assign-table .priority {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.assign-table .priority.low {
+  color: #26845c;
+  background: #e5f8ee;
+}
+
+.assign-table .priority.medium {
+  color: #b47a22;
+  background: #fff3dc;
+}
+
+.assign-table .priority.high {
+  color: #d34e5c;
+  background: #ffe9eb;
+}
+
+/* STATUS CELL */
+
+.assign-table td:nth-child(6) {
+  font-weight: 700;
+  color: #665fc0;
+  white-space: nowrap;
+}
+
+/* STAFF SELECT */
+
+.assign-table select {
+  min-width: 155px;
+  max-width: 210px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e1e3f0;
+  border-radius: 9px;
+  background: #fafaff;
+  color: #455170;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  outline: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.assign-table select:focus {
+  border-color: #8174df;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(117, 102, 223, 0.1);
+}
+
+.assign-table select:hover {
+  border-color: #a49be9;
+}
+
+/* EMPTY TABLE MESSAGE */
+
+.assign-table td[colspan="7"] {
+  text-align: center;
+  padding: 45px 15px;
+  color: #8991a7;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* STAFF WARNING NOTE */
+
+.assign-note {
+  margin: 22px 0 0;
+  padding: 14px 17px;
+  border-radius: 11px;
+  color: #9b6b20;
+  background: #fff7e8;
+  border: 1px solid #f5e4c1;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .assign-page {
+    padding: 30px 5%;
+  }
+
+  .assign-stats {
+    gap: 14px;
+  }
+
+  .assign-stat-card {
+    padding: 20px;
+  }
+
+  .assign-table-container {
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .assign-page {
+    padding: 25px 4%;
+  }
+
+  .assign-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .assign-header h1 {
+    font-size: 28px;
+  }
+
+  .assign-back {
+    width: fit-content;
+  }
+
+  .assign-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .assign-stat-card {
+    min-height: 95px;
+  }
+
+  .assign-stat-card h3 {
+    font-size: 29px;
+  }
+
+  .assign-table-container {
+    padding: 20px 13px;
+    border-radius: 16px;
+  }
+
+  .assign-table-container h2 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assign-page::before,
+  .assign-page::after {
+    animation: none;
+  }
+
+  .assign-stat-card,
+  .assign-back {
+    transition: none;
+  }
+}

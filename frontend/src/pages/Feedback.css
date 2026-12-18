@@ -1,0 +1,343 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+.feedback-page {
+  min-height: 100vh;
+  padding: 35px;
+  position: relative;
+  overflow: hidden;
+  background: #576691aa;
+  font-family: 'DM Sans', sans-serif;
+  color: #172554;
+  box-sizing: border-box;
+}
+
+.feedback-page::before,
+.feedback-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: feedbackFloat 12s ease-in-out infinite alternate;
+}
+
+.feedback-page::before {
+  width: 350px;
+  height: 350px;
+  top: 5%;
+  right: -120px;
+  background: radial-gradient(circle, #c5d0ff99, transparent 70%);
+}
+
+.feedback-page::after {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -90px;
+  background: radial-gradient(circle, #d8caff88, transparent 70%);
+  animation-delay: -5s;
+}
+
+@keyframes feedbackFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(35px, 35px) scale(1.12); }
+}
+
+/* HEADER */
+
+.feedback-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.feedback-header h1 {
+  font-family: 'Outfit', sans-serif;
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: white;
+  letter-spacing: -.5px;
+}
+
+.feedback-header p {
+  margin: 0;
+  color: #edf0ff;
+  font-size: 13px;
+}
+
+.feedback-back {
+  background: linear-gradient(110deg, #4361ee, #7657ed);
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px #17255425;
+  transition: .25s ease;
+}
+
+.feedback-back:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px #17255435;
+}
+
+/* FORM CONTAINER */
+
+.feedback-container {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: 0 auto;
+  background: #ffffffed;
+  padding: 38px;
+  border: 1px solid #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #17255420;
+  animation: feedbackReveal .7s ease both;
+}
+
+@keyframes feedbackReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-form h2 {
+  font-family: 'Outfit', sans-serif;
+  margin: 0 0 10px;
+  font-size: 25px;
+  color: #172554;
+}
+
+.feedback-description {
+  color: #74819a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* FORM LABELS */
+
+.feedback-form label {
+  display: block;
+  color: #33466c;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 22px 0 10px;
+}
+
+/* INPUTS */
+
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3f2;
+  border-radius: 10px;
+  background: #f8faff;
+  color: #263c5b;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+  border-color: #6879ed;
+  background: white;
+  box-shadow: 0 0 0 4px #6879ed18;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.feedback-form textarea::placeholder {
+  color: #a0abc0;
+}
+
+/* STAR RATING */
+
+.rating-stars {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.star {
+  border: none;
+  background: none;
+  color: #cbd5e1;
+  font-size: 38px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: transform .2s ease, color .2s ease;
+}
+
+.star:hover {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.star.selected {
+  color: #f5ad32;
+  filter: drop-shadow(0 3px 4px #f5ad3240);
+}
+
+.rating-text {
+  color: #74819a;
+  font-size: 12px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* SUBMIT BUTTON */
+
+.feedback-submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 27px;
+  background: linear-gradient(110deg, #4361ee, #7657ed);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 17px #5269e930;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.feedback-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 23px #5269e945;
+}
+
+.feedback-submit:active {
+  transform: scale(.98);
+}
+
+/* SUCCESS MESSAGE */
+
+.feedback-success {
+  text-align: center;
+  padding: 35px 10px;
+  animation: feedbackReveal .5s ease both;
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  background: #dcfce7;
+  color: #16a34a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 18px #16a34a20;
+  animation: successPop .5s ease both;
+}
+
+@keyframes successPop {
+  from {
+    transform: scale(.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.feedback-success h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  color: #172554;
+}
+
+.feedback-success p {
+  color: #74819a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.feedback-success button {
+  padding: 13px 22px;
+  background: linear-gradient(110deg, #4361ee, #7657ed);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+.feedback-success button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #5269e930;
+}
+
+/* FOOTER NOTE */
+
+.feedback-note {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 22px;
+  color: #edf0ff;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .feedback-page {
+    padding: 18px;
+  }
+
+  .feedback-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .feedback-header h1 {
+    font-size: 27px;
+  }
+
+  .feedback-container {
+    padding: 23px;
+    border-radius: 14px;
+  }
+
+  .star {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-page *,
+  .feedback-page *::before,
+  .feedback-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

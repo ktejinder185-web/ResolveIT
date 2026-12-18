@@ -1,0 +1,356 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+.profile-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #576691aa;
+  font-family: 'DM Sans', sans-serif;
+  color: #172554;
+  padding-bottom: 40px;
+}
+
+.profile-page::before,
+.profile-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: profileFloat 12s ease-in-out infinite alternate;
+}
+
+.profile-page::before {
+  width: 350px;
+  height: 350px;
+  top: 8%;
+  right: -110px;
+  background: radial-gradient(circle, #c2ceff99, transparent 70%);
+}
+
+.profile-page::after {
+  width: 320px;
+  height: 320px;
+  bottom: -110px;
+  left: -100px;
+  background: radial-gradient(circle, #d0c3ff88, transparent 70%);
+  animation-delay: -5s;
+}
+
+@keyframes profileFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(35px, 40px) scale(1.12); }
+}
+
+/* HEADER */
+
+.profile-header {
+  height: 75px;
+  position: relative;
+  z-index: 2;
+  background: #ffffffed;
+  backdrop-filter: blur(15px);
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 20px #17255415;
+}
+
+.profile-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #172554;
+  text-decoration: none;
+}
+
+.profile-logo span {
+  color: #5269e9;
+}
+
+.profile-back {
+  color: #5269e9;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.profile-back:hover {
+  color: #8056df;
+  transform: translateX(-4px);
+}
+
+/* CONTAINER */
+
+.profile-container {
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 0 22px;
+  position: relative;
+  z-index: 1;
+  animation: profileReveal .7s ease both;
+}
+
+@keyframes profileReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADING */
+
+.profile-heading {
+  margin-bottom: 30px;
+}
+
+.profile-heading > p {
+  color: #edf0ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-heading h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 34px;
+  letter-spacing: -.7px;
+  margin: 12px 0;
+  color: white;
+}
+
+.profile-heading span {
+  color: #edf0ff;
+  font-size: 13px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+  background: #ffffffed;
+  border: 1px solid #e9edf7;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #17255418;
+  transition: box-shadow .3s ease;
+}
+
+.profile-card:hover {
+  box-shadow: 0 14px 38px #17255425;
+}
+
+/* PROFILE BANNER */
+
+.profile-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #354b91, #576691, #7659c9);
+  padding: 38px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: white;
+}
+
+.profile-banner::before,
+.profile-banner::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.profile-banner::before {
+  width: 220px;
+  height: 220px;
+  right: -45px;
+  top: -125px;
+}
+
+.profile-banner::after {
+  width: 150px;
+  height: 150px;
+  right: 90px;
+  bottom: -105px;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #5269e9;
+  border: 4px solid #ffffff55;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 31px;
+  font-weight: 800;
+  box-shadow: 0 7px 20px #17255430;
+  transition: transform .3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.08) rotate(5deg);
+}
+
+.profile-banner h2 {
+  position: relative;
+  z-index: 1;
+  font-family: 'Outfit', sans-serif;
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.profile-banner p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 13px;
+  opacity: .88;
+}
+
+/* PROFILE DETAILS */
+
+.profile-details {
+  padding: 35px;
+}
+
+.profile-details h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  color: #172554;
+  margin: 0 0 25px;
+}
+
+/* DETAILS GRID */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.profile-field {
+  position: relative;
+  overflow: hidden;
+  padding: 19px;
+  background: #f6f8ff;
+  border: 1px solid #e9edfa;
+  border-radius: 12px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.profile-field:hover {
+  transform: translateY(-4px);
+  border-color: #c8d0ff;
+  box-shadow: 0 8px 20px #5269e915;
+}
+
+.profile-field label {
+  display: block;
+  color: #74819a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+.profile-field p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #263c65;
+  overflow-wrap: anywhere;
+}
+
+/* NOTE */
+
+.profile-note {
+  margin: 25px 0;
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* DASHBOARD BUTTON */
+
+.profile-dashboard-btn {
+  display: inline-block;
+  background: linear-gradient(110deg, #4361ee, #7657ed);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px #5269e930;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.profile-dashboard-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px #5269e945;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .profile-details {
+    padding: 22px;
+  }
+
+  .profile-banner {
+    padding: 25px 20px;
+    gap: 16px;
+  }
+
+  .profile-avatar {
+    width: 68px;
+    height: 68px;
+    font-size: 26px;
+  }
+
+  .profile-banner h2 {
+    font-size: 20px;
+  }
+
+  .profile-heading h1 {
+    font-size: 28px;
+  }
+
+  .profile-container {
+    padding: 0 14px;
+    margin: 30px auto;
+  }
+
+  .profile-header {
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-page *,
+  .profile-page *::before,
+  .profile-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
